@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sylah — Making invisible battery infrastructure visible.</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F7F4',
+            ink: '#1A1D20',
+            muted: '#5A626A',
+            line: '#E2E5E9',
+            cobalt: '#1F5EFF',
+            'cobalt-dark': '#1546CC',
+            amber: '#D97706',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F7F4;
+      color: #1A1D20;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle grid background for the digital twin visual canvas */
+    .twin-grid {
+      background-image:
+        linear-gradient(to right, rgba(26, 29, 32, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 29, 32, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Smooth pulse for thermal hazard indicator */
+    @keyframes hazardPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(1.06); }
+    }
+    .hazard-pulse {
+      animation: hazardPulse 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink selection:bg-cobalt selection:text-white">
+
+  <!-- 1. Clean Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-line">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#" class="group flex items-center gap-2.5 focus:outline-none">
+        <span class="font-display font-extrabold text-xl tracking-tight text-ink">Sylah</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+        <a href="#problem" class="hover:text-ink transition-colors">Problem</a>
+        <a href="#platform" class="hover:text-ink transition-colors">How It Works</a>
+        <a href="#why-sylah" class="hover:text-ink transition-colors">Why Sylah</a>
+        <a href="#pilot" class="hover:text-ink transition-colors">Contact</a>
+      </nav>
+
+      <!-- CTA Button -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="openPilotModal()"
+          class="bg-cobalt hover:bg-cobalt-dark text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition-all shadow-sm hover:shadow active:scale-[0.98]"
+        >
+          Request Pilot
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section with Interactive Battery Digital Twin -->
+    <section id="demo" class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-20 md:pt-20 md:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-line text-xs font-mono text-muted">
+            <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+            Digital Twins · Simulation · Floor UX
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] leading-[1.06] tracking-tight text-ink">
+            Making invisible battery infrastructure visible.
+          </h1>
+
+          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+            Sylah turns black-box EV and industrial battery packs into legible digital twins,
+            safety simulations, and guided teardown interfaces built for recycling floors.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a
+              href="#twin-card"
+              class="inline-flex items-center justify-center bg-ink hover:bg-ink/90 text-white font-semibold text-sm px-5 py-3 rounded-lg transition-all shadow-sm"
+            >
+              Explore Interactive Demo
+            </a>
+            <button
+              type="button"
+              onclick="openPilotModal()"
+              class="inline-flex items-center justify-center bg-white hover:bg-paper border border-line text-ink font-semibold text-sm px-5 py-3 rounded-lg transition-all"
+            >
+              View Pitch Overview
+            </button>
+          </div>
+
+          <!-- Quiet Credibility Strip -->
+          <div class="pt-6 border-t border-line grid grid-cols-3 gap-4 max-w-md">
+            <div>
+              <p class="font-mono text-sm font-semibold text-ink">NMC / LFP</p>
+              <p class="text-xs text-muted mt-0.5">Chemistry Mapping</p>
+            </div>
+            <div>
+              <p class="font-mono text-sm font-semibold text-cobalt">3D Layer UX</p>
+              <p class="text-xs text-muted mt-0.5">Guided Teardown</p>
+            </div>
+            <div>
+              <p class="font-mono text-sm font-semibold text-amber">Live Alerts</p>
+              <p class="text-xs text-muted mt-0.5">Thermal Risk View</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Digital Twin Card -->
+        <div class="lg:col-span-6">
+          <div
+            id="twin-card"
+            class="bg-white border border-line rounded-2xl shadow-[0_8px_30px_rgba(26,29,32,0.06)] overflow-hidden"
+          >
+            <!-- Card Top Bar -->
+            <div class="px-5 py-3.5 border-b border-line flex items-center justify-between bg-paper/50">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+                <span class="font-mono text-xs font-medium text-ink">PACK-ID: EV-75KWH-084</span>
+              </div>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-amber/10 text-amber font-medium">
+                SoH: 74%
+              </span>
+            </div>
+
+            <!-- Layer Switcher Buttons -->
+            <div class="px-5 pt-4 pb-3 border-b border-line flex flex-wrap gap-2" role="tablist" aria-label="Battery pack layers">
+              <button
+                type="button"
+                data-layer="casing"
+                class="layer-btn font-mono text-xs px-3 py-1.5 rounded-lg border transition-all bg-ink text-white border-ink"
+              >
+                Outer Casing
+              </button>
+              <button
+                type="button"
+                data-layer="cells"
+                class="layer-btn font-mono text-xs px-3 py-1.5 rounded-lg border transition-all bg-white text-muted border-line hover:text-ink hover:border-ink/30"
+              >
+                Cell Modules
+              </button>
+              <button
+                type="button"
+                data-layer="risks"
+                class="layer-btn font-mono text-xs px-3 py-1.5 rounded-lg border transition-all bg-white text-muted border-line hover:text-ink hover:border-ink/30"
+              >
+                Thermal &amp; Risks
+              </button>
+              <button
+                type="button"
+                data-layer="minerals"
+                class="layer-btn font-mono text-xs px-3 py-1.5 rounded-lg border transition-all bg-white text-muted border-line hover:text-ink hover:border-ink/30"
+              >
+                Recoverable Minerals
+              </button>
+            </div>
+
+            <!-- Visual Simulation Viewport -->
+            <div class="p-6 twin-grid bg-paper/40 relative">
+              <div class="max-w-md mx-auto">
+                <!-- Dynamic Battery Pack Graphic -->
+                <div
+                  id="pack-visual"
+                  class="rounded-xl border-2 border-ink/80 bg-white p-4 transition-all duration-300 shadow-inner"
+                >
+                  <!-- Header strip inside pack -->
+                  <div class="flex items-center justify-between mb-3">
+                    <span id="visual-badge" class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-ink/5 text-ink font-semibold">
+                      Aluminum Enclosure · Sealed
+                    </span>
+                    <span class="font-mono text-[10px] text-muted">400V DC</span>
+                  </div>
+
+                  <!-- 2x4 Module Grid -->
+                  <div id="module-grid" class="grid grid-cols-4 gap-2">
+                    <!-- Populated & styled via JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic Specs Readout -->
+            <div class="px-5 py-4 border-t border-line bg-white">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+                <div class="p-2.5 rounded-lg bg-paper border border-line">
+                  <p class="font-mono text-[10px] text-muted uppercase">Chemistry</p>
+                  <p class="font-mono text-xs font-semibold text-ink mt-0.5">NMC 811</p>
+                </div>
+                <div class="p-2.5 rounded-lg bg-paper border border-line">
+                  <p class="font-mono text-[10px] text-muted uppercase">State of Health</p>
+                  <p class="font-mono text-xs font-semibold text-ink mt-0.5">74%</p>
+                </div>
+                <div class="p-2.5 rounded-lg bg-amber/10 border border-amber/30">
+                  <p class="font-mono text-[10px] text-amber uppercase">Hazard Alert</p>
+                  <p class="font-mono text-xs font-semibold text-amber mt-0.5">Cell B-4 Temp</p>
+                </div>
+                <div class="p-2.5 rounded-lg bg-cobalt/5 border border-cobalt/20">
+                  <p class="font-mono text-[10px] text-cobalt uppercase">Est. Recovery</p>
+                  <p class="font-mono text-xs font-semibold text-cobalt mt-0.5">$1,420</p>
+                </div>
+              </div>
+              <p id="layer-description" class="text-xs sm:text-sm text-muted leading-relaxed">
+                Sealed aluminum housing with 24 Torx perimeter fasteners. Scan verifies intact outer shell prior to high-voltage isolation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. The Problem Section -->
+    <section id="problem" class="border-t border-line bg-white">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-24">
+        <div class="max-w-2xl mb-12">
+          <p class="font-mono text-xs font-medium uppercase tracking-widest text-cobalt mb-3">
+            The Problem
+          </p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink">
+            Every end-of-life battery arrives as a black box.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <article class="bg-paper border border-line rounded-2xl p-7 transition-all hover:border-ink/25">
+            <div class="w-10 h-10 rounded-lg bg-white border border-line flex items-center justify-center mb-5 text-cobalt">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-ink mb-2.5">Unknown Chemistry</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Recyclers receive mixed batches of LFP, NMC, and damaged cells with missing specs—forcing guesswork before shredding or sorting.
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="bg-paper border border-line rounded-2xl p-7 transition-all hover:border-amber/40">
+            <div class="w-10 h-10 rounded-lg bg-white border border-line flex items-center justify-center mb-5 text-amber">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-ink mb-2.5">Hidden Thermal Hazards</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Internal cell swelling and latent high-voltage faults remain invisible until teardown, creating serious thermal runaway risks for workers.
+            </p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="bg-paper border border-line rounded-2xl p-7 transition-all hover:border-ink/25">
+            <div class="w-10 h-10 rounded-lg bg-white border border-line flex items-center justify-center mb-5 text-cobalt">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-ink mb-2.5">Clunky Floor Software</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Technicians still rely on dense 40-page PDF manuals and legacy spreadsheets instead of clear, visual step-by-step instructions.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How It Works / Platform Stack -->
+    <section id="platform" class="border-t border-line bg-paper">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-24">
+        <div class="max-w-2xl mb-14">
+          <p class="font-mono text-xs font-medium uppercase tracking-widest text-cobalt mb-3">
+            Platform Stack
+          </p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink">
+            From raw pack to guided clarity.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Step 01 -->
+          <div class="bg-white border border-line rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-sm font-semibold text-cobalt block mb-4">01</span>
+              <h3 class="font-display font-bold text-xl text-ink mb-3">Digital Twin Mapping</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Ingests chemistry, state-of-health, and CAD layouts into a living virtual record for every incoming battery pack.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-line font-mono text-[11px] text-muted">
+              Output: Pack ID + Mineral Profile
+            </div>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="bg-white border border-line rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-sm font-semibold text-cobalt block mb-4">02</span>
+              <h3 class="font-display font-bold text-xl text-ink mb-3">Simulation &amp; Safety Paths</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Models safe discharge sequences and disassembly orders to flag thermal hotspots before a single tool touches the casing.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-line font-mono text-[11px] text-amber">
+              Output: Verified Hazard Route
+            </div>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="bg-white border border-line rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-sm font-semibold text-amber block mb-4">03</span>
+              <h3 class="font-display font-bold text-xl text-ink mb-3">Human-Centered Floor UX</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Translates engineering data into clean, interactive visual guides so technicians work faster, safer, and with zero guesswork.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-line font-mono text-[11px] text-cobalt">
+              Output: Step-by-Step Tablet UI
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Origin Story / Why Sylah -->
+    <section id="why-sylah" class="border-t border-line bg-white">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 py-20 md:py-24 text-center">
+        <p class="font-mono text-xs font-medium uppercase tracking-widest text-cobalt mb-4">
+          Why Sylah
+        </p>
+        <blockquote class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-ink leading-tight">
+          “Pause, weigh, and reflect.”
+        </blockquote>
+        <div class="w-12 h-1 bg-amber mx-auto my-7 rounded-full"></div>
+        <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mx-auto">
+          Inspired by the biblical term <span class="text-ink font-semibold">Selah</span>, our name is a reminder to pause before discarding or shredding what we cannot see. By making hidden battery systems legible, we protect the workers handling them and recover the finite materials already mined.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Revenue & Pilot Banner -->
+    <section id="pilot" class="border-t border-line bg-paper">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20">
+        <div class="bg-ink text-white rounded-3xl p-8 sm:p-12 md:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
+          <div class="max-w-xl">
+            <p class="font-mono text-xs uppercase tracking-widest text-cobalt mb-3">
+              Pilots &amp; Partnerships
+            </p>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight mb-4">
+              Built for recycling facilities, second-life operators, and OEMs.
+            </h2>
+            <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+              We are currently onboarding design partners for scoped research pilots—turning one battery pack workflow into a clean, interactive digital twin interface.
+            </p>
+          </div>
+
+          <!-- Inline Email Signup -->
+          <form id="inline-pilot-form" class="w-full lg:w-auto lg:min-w-[340px] space-y-3" onsubmit="handleInlineSubmit(event)">
+            <label for="pilot-email" class="sr-only">Work email</label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                id="pilot-email"
+                type="email"
+                required
+                placeholder="you@facility.com"
+                class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-cobalt"
+              />
+              <button
+                type="submit"
+                class="whitespace-nowrap bg-cobalt hover:bg-cobalt-dark text-white font-semibold text-sm px-5 py-3 rounded-lg transition-all"
+              >
+                Request Pilot
+              </button>
+            </div>
+            <p id="inline-status" class="font-mono text-xs text-gray-400">
+              No spam. Early research pilots &amp; demo access only.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Minimalist Footer -->
+  <footer class="border-t border-line bg-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted">
+      <div class="flex items-center gap-3">
+        <span class="font-display font-bold text-ink">Sylah</span>
+        <span>© 2026 Sylah. Built for circular energy infrastructure.</span>
+      </div>
+      <div class="flex items-center gap-6 text-xs font-mono">
+        <a href="#problem" class="hover:text-ink transition-colors">Problem</a>
+        <a href="#platform" class="hover:text-ink transition-colors">Platform</a>
+        <a href="#why-sylah" class="hover:text-ink transition-colors">Why Sylah</a>
+        <button type="button" onclick="openPilotModal()" class="hover:text-cobalt transition-colors">Request Pilot</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Request Pilot Modal -->
+  <div
+    id="pilot-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 backdrop-blur-sm px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="bg-white border border-line rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
+      <button
+        type="button"
+        onclick="closePilotModal()"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 text-muted hover:text-ink p-1.5 rounded-lg hover:bg-paper transition-colors"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <p class="font-mono text-[11px] uppercase tracking-wider text-cobalt mb-1.5">Sylah Early Access</p>
+      <h3 id="modal-title" class="font-display font-bold text-2xl text-ink mb-2">Request a Pilot</h3>
+      <p class="text-sm text-muted mb-5">
+        Tell us about your team and we will send our interactive demo link and pitch overview.
+      </p>
+
+      <form onsubmit="handleModalSubmit(event)" class="space-y-4">
+        <div>
+          <label for="modal-name" class="block text-xs font-medium text-ink mb-1">Full Name</label>
+          <input
+            id="modal-name"
+            type="text"
+            required
+            placeholder="Jordan Lee"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-line bg-paper/50 text-sm focus:outline-none focus:border-cobalt focus:bg-white"
+          />
+        </div>
+        <div>
+          <label for="modal-email" class="block text-xs font-medium text-ink mb-1">Email</label>
+          <input
+            id="modal-email"
+            type="email"
+            required
+            placeholder="jordan@organization.com"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-line bg-paper/50 text-sm focus:outline-none focus:border-cobalt focus:bg-white"
+          />
+        </div>
+        <div>
+          <label for="modal-org" class="block text-xs font-medium text-ink mb-1">Organization Type</label>
+          <select
+            id="modal-org"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-line bg-paper/50 text-sm focus:outline-none focus:border-cobalt focus:bg-white"
+          >
+            <option>Battery Recycling Facility</option>
+            <option>Second-Life Energy Operator</option>
+            <option>OEM / Manufacturer</option>
+            <option>University / Incubator</option>
+          </select>
+        </div>
+        <button
+          type="submit"
+          class="w-full bg-cobalt hover:bg-cobalt-dark text-white font-semibold text-sm py-3 rounded-lg transition-all"
+        >
+          Send Request
+        </button>
+        <p id="modal-status" class="hidden font-mono text-xs text-center text-cobalt"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Interactive Digital Twin & Modal JavaScript -->
+  <script>
+    const layerData = {
+      casing: {
+        badge: 'Aluminum Enclosure · Sealed',
+        badgeClass: 'bg-ink/5 text-ink',
+        description:
+          'Sealed aluminum housing with 24 Torx perimeter fasteners. Scan verifies intact outer shell prior to high-voltage isolation.',
+        packBorder: 'border-ink/80 bg-white',
+        cells: [
+          { id: 'A-1', sub: 'Sealed', style: 'bg-paper border-line text-muted' },
+          { id: 'A-2', sub: 'Sealed', style: 'bg-paper border-line text-muted' },
+          { id: 'A-3', sub: 'Sealed', style: 'bg-paper border-line text-muted' },
+          { id: 'A-4', sub: 'Sealed', style: 'bg-paper border-line text-muted' },
+          { id: 'B-1', sub: 'Sealed', style: 'bg-paper border-line text-muted' },
+          { id: 'B-2', sub: 'Sealed', style: 'bg-paper border-line text-muted' },
+          { id: 'B-3', sub: 'Sealed', style: 'bg-paper border-line text-muted' },
+          { id: 'B-4', sub: 'Sealed', style: 'bg-paper border-line text-muted' },
+        ],
+      },
+      cells: {
+        badge: '8x NMC 811 Modules · 74% SoH',
+        badgeClass: 'bg-cobalt/10 text-cobalt',
+        description:
+          'Internal module map showing cell-level health estimates. Modules A-1 through B-3 qualify for direct second-life energy storage.',
+        packBorder: 'border-cobalt bg-cobalt/[0.02]',
+        cells: [
+          { id: 'A-1', sub: '79% SoH', style: 'bg-cobalt/10 border-cobalt/30 text-cobalt' },
+          { id: 'A-2', sub: '78% SoH', style: 'bg-cobalt/10 border-cobalt/30 text-cobalt' },
+          { id: 'A-3', sub: '76% SoH', style: 'bg-cobalt/10 border-cobalt/30 text-cobalt' },
+          { id: 'A-4', sub: '75% SoH', style: 'bg-cobalt/10 border-cobalt/30 text-cobalt' },
+          { id: 'B-1', sub: '77% SoH', style: 'bg-cobalt/10 border-cobalt/30 text-cobalt' },
+          { id: 'B-2', sub: '74% SoH', style: 'bg-cobalt/10 border-cobalt/30 text-cobalt' },
+          { id: 'B-3', sub: '71% SoH', style: 'bg-cobalt/10 border-cobalt/30 text-cobalt' },
+          { id: 'B-4', sub: '62% SoH', style: 'bg-paper border-line text-ink' },
+        ],
+      },
+      risks: {
+        badge: 'Hazard Alert · Cell B-4 Elevated Temp',
+        badgeClass: 'bg-amber/15 text-amber',
+        description:
+          'Simulation flags elevated thermal resistance in Cell B-4 (41.8°C). Recommended action: discharge via safe bypass before manual extraction.',
+        packBorder: 'border-amber bg-amber/[0.03]',
+        cells: [
+          { id: 'A-1', sub: '23°C OK', style: 'bg-paper border-line text-muted' },
+          { id: 'A-2', sub: '24°C OK', style: 'bg-paper border-line text-muted' },
+          { id: 'A-3', sub: '23°C OK', style: 'bg-paper border-line text-muted' },
+          { id: 'A-4', sub: '25°C OK', style: 'bg-paper border-line text-muted' },
+          { id: 'B-1', sub: '24°C OK', style: 'bg-paper border-line text-muted' },
+          { id: 'B-2', sub: '26°C OK', style: 'bg-paper border-line text-muted' },
+          { id: 'B-3', sub: '28°C OK', style: 'bg-paper border-line text-muted' },
+          { id: 'B-4', sub: '41.8°C !', style: 'bg-amber text-white border-amber hazard-pulse font-semibold' },
+        ],
+      },
+      minerals: {
+        badge: 'Recoverable Value · $1,420 Est.',
+        badgeClass: 'bg-cobalt/10 text-cobalt',
+        description:
+          'Estimated mineral yield across 8 modules: Nickel ($680), Lithium ($410), Cobalt ($220), and Copper/Aluminum ($110).',
+        packBorder: 'border-cobalt/70 bg-white',
+        cells: [
+          { id: 'Ni', sub: '$680', style: 'bg-cobalt/10 border-cobalt/30 text-cobalt' },
+          { id: 'Li', sub: '$410', style: 'bg-cobalt/10 border-cobalt/30 text-cobalt' },
+          { id: 'Co', sub: '$220', style: 'bg-amber/10 border-amber/30 text-amber' },
+          { id: 'Cu', sub: '$110', style: 'bg-paper border-line text-ink' },
+          { id: 'Ni', sub: '38.4 kg', style: 'bg-paper border-line text-muted' },
+          { id: 'Li', sub: '6.2 kg', style: 'bg-paper border-line text-muted' },
+          { id: 'Co', sub: '4.8 kg', style: 'bg-paper border-line text-muted' },
+          { id: 'Al', sub: '19.5 kg', style: 'bg-paper border-line text-muted' },
+        ],
+      },
+    };
+
+    const buttons = document.querySelectorAll('.layer-btn');
+    const moduleGrid = document.getElementById('module-grid');
+    const visualBadge = document.getElementById('visual-badge');
+    const packVisual = document.getElementById('pack-visual');
+    const layerDescription = document.getElementById('layer-description');
+
+    function renderLayer(layerKey) {
+      const data = layerData[layerKey];
+      if (!data) return;
+
+      // Update active button state
+      buttons.forEach((btn) => {
+        const isActive = btn.dataset.layer === layerKey;
+        btn.className = isActive
+          ? 'layer-btn font-mono text-xs px-3 py-1.5 rounded-lg border transition-all bg-ink text-white border-ink'
+          : 'layer-btn font-mono text-xs px-3 py-1.5 rounded-lg border transition-all bg-white text-muted border-line hover:text-ink hover:border-ink/30';
+      });
+
+      // Update badge, description, and border
+      visualBadge.textContent = data.badge;
+      visualBadge.className = `font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded font-semibold ${data.badgeClass}`;
+      packVisual.className = `rounded-xl border-2 p-4 transition-all duration-300 shadow-inner ${data.packBorder}`;
+      layerDescription.textContent = data.description;
+
+      // Render module cells
+      moduleGrid.innerHTML = data.cells
+        .map(
+          (cell) => `
+            <div class="rounded-lg border px-2 py-3 text-center transition-all duration-200 ${cell.style}">
+              <div class="font-mono text-xs font-semibold">${cell.id}</div>
+              <div class="font-mono text-[10px] mt-0.5 opacity-90">${cell.sub}</div>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => renderLayer(btn.dataset.layer));
+    });
+
+    // Initialize default layer
+    renderLayer('casing');
+
+    // Modal handlers
+    const modal = document.getElementById('pilot-modal');
+    function openPilotModal() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closePilotModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closePilotModal();
+    });
+
+    function handleInlineSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('pilot-email');
+      const status = document.getElementById('inline-status');
+      status.textContent = `Thanks! We saved ${input.value} for early pilot access.`;
+      status.classList.remove('text-gray-400');
+      status.classList.add('text-cobalt');
+      input.value = '';
+    }
+
+    function handleModalSubmit(e) {
+      e.preventDefault();
+      const status = document.getElementById('modal-status');
+      status.textContent = 'Request received! We will reach out shortly.';
+      status.classList.remove('hidden');
+      setTimeout(() => {
+        closePilotModal();
+        status.classList.add('hidden');
+        e.target.reset();
+      }, 1500);
+    }
+  </script>
+</body>
+</html>
